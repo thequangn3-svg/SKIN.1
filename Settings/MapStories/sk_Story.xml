@@ -1,0 +1,277 @@
+﻿<Stories><List>
+	
+	<Story Name="Story_ThanDien12" Parent="BaseFillingStory">
+		<DisplayName>选择性别</DisplayName>
+		<Desc>请选择小人的性别</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li>
+				<Display>女性</Display>
+				<Condition><![CDATA[
+				me:GetSex() == 2
+				]]>
+				</Condition>
+				<OKResult><![CDATA[
+					me:TriggerStory("Story_Female_modelChange1");
+				]]>	
+				</OKResult>
+				<NOResult>me:AddMsg(XT("[NAME] 啥事没干，离开了"));</NOResult>
+			</li>
+			<li>
+				<Display>男性</Display>
+				<Condition><![CDATA[
+				me:GetSex() == 1
+				]]>
+				</Condition>
+				<OKResult><![CDATA[
+					me:TriggerStory("Story_Male_modelChange1");
+				]]>	
+				</OKResult>
+				<NOResult>me:AddMsg(XT("[NAME] 啥事没干，离开了"));</NOResult>
+			</li>
+			<li>
+				<Display>离开</Display>
+				<OKResult>
+				<![CDATA[	
+					me:AddMsg(XT("[NAME] 啥事没干，离开了"));
+				]]>		
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+	<Story Name="Story_Female_modelChange1"  Parent="BaseFillingStory">
+		<DisplayName>女性模型</DisplayName>
+		<Desc>针对女性模型和头像。</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li>
+				<Display>阿奴</Display> 
+				<OKResult>
+					me:AddModifier("Female_Model_Change_1", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>林月如</Display> 
+				<OKResult>
+					me:AddModifier("Female_Model_Change_2", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>龙葵</Display> 
+				<OKResult>
+					me:AddModifier("Female_Model_Change_3", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>拓跋玉儿</Display> 
+				<OKResult>
+					me:AddModifier("Female_Model_Change_4", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>唐雪见</Display> 
+				<OKResult>
+					me:AddModifier("Female_Model_Change_5", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>赵灵儿</Display> 
+				<OKResult>
+					me:AddModifier("Female_Model_Change_6", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>红发妹妹</Display> 
+				<OKResult>
+					me:AddModifier("Female_Model_Change_7", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>下一页</Display> 
+				<OKResult>
+				me:TriggerStory("Story_Female_modelChange2")
+				</OKResult>
+			</li>
+
+		</Selections>
+	</Story>
+	<Story Name="Story_Female_modelChange2"  Parent="BaseFillingStory">
+		<DisplayName>女性模型</DisplayName>
+		<Desc>针对女性模型和头像。第二页</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li>
+				<Display>蓝衣妹妹</Display> 
+				<OKResult>
+					me:AddModifier("Female_Model_Change_8", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>苗疆妹妹</Display> 
+				<OKResult>
+					me:AddModifier("Female_Model_Change_9", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>青衣妹妹</Display> 
+				<OKResult>
+					me:AddModifier("Female_Model_Change_10", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>紫发妹妹</Display> 
+				<OKResult>
+					me:AddModifier("Female_Model_Change_11", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>灵气妹妹</Display> 
+				<OKResult>
+					me:AddModifier("Female_Model_Change_12", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>上一页</Display> 
+				<OKResult>
+					me:TriggerStory("Story_Female_modelChange1")
+				</OKResult>
+			</li>
+			<li>
+				<Display>离开</Display> 
+				<OKResult>
+					me:AddMsg("[NAME]想了想...现在的样子好像更好看。");
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+	
+	<Story Name="Story_Male_modelChange1"  Parent="BaseFillingStory">
+		<DisplayName>男性模型</DisplayName>
+		<Desc>针对男性模型和头像。</Desc>
+		<Kind>None</Kind>
+		<Selections>
+			<li>
+				<Display>陈靖仇</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_1", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>古月</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_2", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>李靖</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_3", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>李逍遥</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_4", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>剑仙</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_5", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>酒剑仙</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_6", false);
+				</OKResult>
+			</li>
+	<li>
+				<Display>宇文拓</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_7", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>下一页</Display> 
+				<OKResult>
+				me:TriggerStory("Story_Male_modelChange2")
+				</OKResult>
+			</li>
+
+		</Selections>
+	</Story>
+	<Story Name="Story_Male_modelChange2"  Parent="BaseFillingStory">
+		<DisplayName>男性模型</DisplayName>
+		<Desc>针对男性模型和头像。第二页</Desc>
+		<Kind>None</Kind>
+		<Selections>
+				<li>
+				<Display>重楼</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_8", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>红衣</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_9", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>七宝</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_10", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>蓝衣</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_11", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>血衣</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_12", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>紫发</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_13", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>紫衣</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_14", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>白衣</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_15", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>猛男</Display> 
+				<OKResult>
+					me:AddModifier("Male_Model_Change_16", false);
+				</OKResult>
+			</li>
+			<li>
+				<Display>上一页</Display> 
+				<OKResult>
+					me:TriggerStory("Story_Male_modelChange1")
+				</OKResult>
+			</li>
+			<li>
+				<Display>离开</Display> 
+				<OKResult>
+					me:AddMsg("[NAME]想了想...现在的样子好像更好看。");
+				</OKResult>
+			</li>
+		</Selections>
+	</Story>
+</List></Stories>
